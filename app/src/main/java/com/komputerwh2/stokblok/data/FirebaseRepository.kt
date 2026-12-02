@@ -188,11 +188,6 @@ class FirebaseRepository(private val context: Context) {
         count
     }
 
-    /**
-     * Mengambil data `stok_blok` dari Firebase untuk:
-     * 1) agregat karton per kode barang (acuan utuhan & ringkasan)
-     * 2) daftar baris rekap semua stok blok
-     */
     suspend fun fetchStokBlokData(): Result<Pair, List<RekapStokRow>>> = runCatching {
         val raw = httpGet("$BASE_URL/stok_blok.json")
         if (raw.isBlank() || raw.trim() == "null") return@runCatching Pair(emptyMap(), emptyList())
