@@ -1,4 +1,4 @@
-package com.komputerwh2.stokblok
+﻿package com.komputerwh2.stokblok
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
