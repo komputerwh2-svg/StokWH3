@@ -1,4 +1,4 @@
-﻿package com.komputerwh2.stokblok
+package com.komputerwh2.stokblok
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -86,7 +86,7 @@ private fun StokBlokApp(repo: FirebaseRepository) {
     var lastSync by remember { mutableStateOf<String>(repo.getLastSyncTime()) }
     var defaultJenis by remember { mutableStateOf<JenisInputFisik>(repo.getDefaultJenis()) }
 
-    var agregatBlokMap by remember { mutableStateOf>(emptyMap()) }
+    var agregatBlokMap by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
     var rekapStokRows by remember { mutableStateOf<List<RekapStokRow>>(emptyList()) }
     var hasilInputList by remember { mutableStateOf<List<InputFisikItem>>(emptyList()) }
     var lastInputItem by remember { mutableStateOf<InputFisikItem?>(null) }

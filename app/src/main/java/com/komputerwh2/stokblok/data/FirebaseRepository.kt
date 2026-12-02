@@ -1,4 +1,4 @@
-﻿package com.komputerwh2.stokblok.data
+package com.komputerwh2.stokblok.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
@@ -188,7 +188,7 @@ class FirebaseRepository(private val context: Context) {
         count
     }
 
-    suspend fun fetchStokBlokData(): Result<Pair, List<RekapStokRow>>> = runCatching {
+    suspend fun fetchStokBlokData(): Result<Pair<Map<String, Int>, List<RekapStokRow>>> = runCatching {
         val raw = httpGet("$BASE_URL/stok_blok.json")
         if (raw.isBlank() || raw.trim() == "null") return@runCatching Pair(emptyMap(), emptyList())
 
