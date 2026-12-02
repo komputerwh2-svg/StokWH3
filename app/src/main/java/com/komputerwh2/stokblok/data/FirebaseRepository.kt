@@ -234,7 +234,8 @@ class FirebaseRepository(private val context: Context) {
         require(kode.isNotEmpty()) { "Kode barang wajib diisi" }
         require(item.rak.trim().isNotEmpty()) { "Rak wajib diisi" }
 
-        val (agregatMap, _) = fetchStokBlokData().getOrDefault(Pair(emptyMap(), emptyList()))
+        val pairData = fetchStokBlokData().getOrDefault(Pair(emptyMap(), emptyList()))
+        val agregatMap = pairData.first
         val stokBlok = agregatMap[kode] ?: 0
 
         val finalItem = when (item.jenis) {

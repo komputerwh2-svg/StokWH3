@@ -83,7 +83,7 @@ private fun StokBlokApp(repo: FirebaseRepository) {
 
     var selectedTab by remember { mutableStateOf(NavTab.INPUT_STOK) }
     var masterList by remember { mutableStateOf<List<MasterBarang>>(repo.getCachedMasterBarang()) }
-    var lastSync by remember { mutableStateOf(repo.getLastSyncTime()) }
+    var lastSync by remember { mutableStateOf<String>(repo.getLastSyncTime()) }
     var defaultJenis by remember { mutableStateOf<JenisInputFisik>(repo.getDefaultJenis()) }
 
     var agregatBlokMap by remember { mutableStateOf>(emptyMap()) }
@@ -91,13 +91,13 @@ private fun StokBlokApp(repo: FirebaseRepository) {
     var hasilInputList by remember { mutableStateOf<List<InputFisikItem>>(emptyList()) }
     var lastInputItem by remember { mutableStateOf<InputFisikItem?>(null) }
 
-    var isSaving by remember { mutableStateOf(false) }
-    var isLoadingHasil by remember { mutableStateOf(false) }
-    var isLoadingStok by remember { mutableStateOf(false) }
-    var isBusyPengaturan by remember { mutableStateOf(false) }
+    var isSaving by remember { mutableStateOf<Boolean>(false) }
+    var isLoadingHasil by remember { mutableStateOf<Boolean>(false) }
+    var isLoadingStok by remember { mutableStateOf<Boolean>(false) }
+    var isBusyPengaturan by remember { mutableStateOf<Boolean>(false) }
 
     var qrDialogCallback by remember { mutableStateOf<((String) -> Unit)?>(null) }
-    var qrManualInput by remember { mutableStateOf("") }
+    var qrManualInput by remember { mutableStateOf<String>("") }
 
     fun showMsg(msg: String) {
         scope.launch { snackbarHostState.showSnackbar(msg) }
@@ -107,9 +107,9 @@ private fun StokBlokApp(repo: FirebaseRepository) {
         scope.launch {
             isLoadingStok = true
             repo.fetchStokBlokData()
-                .onSuccess { (agregat, rows) ->
-                    agregatBlokMap = agregat
-                    rekapStokRows = rows
+                .onSuccess { pair ->
+                    agregatBlokMap = pair.first
+                    rekapStokRows = pair.second
                 }
                 .onFailure { err ->
                     showMsg("Gagal ambil stok blok: ${err.message}")
