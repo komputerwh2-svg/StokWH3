@@ -11,14 +11,42 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.ListAlt
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
-import com.komputerwh2.stokblok.data.*
-import com.komputerwh2.stokblok.ui.*
+import com.komputerwh2.stokblok.data.FirebaseRepository
+import com.komputerwh2.stokblok.data.InputFisikItem
+import com.komputerwh2.stokblok.data.JenisInputFisik
+import com.komputerwh2.stokblok.data.MasterBarang
+import com.komputerwh2.stokblok.data.RekapStokRow
+import com.komputerwh2.stokblok.ui.HasilInputTab
+import com.komputerwh2.stokblok.ui.InputStokTab
+import com.komputerwh2.stokblok.ui.PengaturanTab
+import com.komputerwh2.stokblok.ui.SemuaStokTab
 import kotlinx.coroutines.launch
 
 private enum class NavTab(val label: String, val icon: ImageVector) {
@@ -54,9 +82,9 @@ private fun StokBlokApp(repo: FirebaseRepository) {
     val snackbarHostState = remember { SnackbarHostState() }
 
     var selectedTab by remember { mutableStateOf(NavTab.INPUT_STOK) }
-    var masterList by remember { mutableStateOf(repo.getCachedMasterBarang()) }
+    var masterList by remember { mutableStateOf<List<MasterBarang>>(repo.getCachedMasterBarang()) }
     var lastSync by remember { mutableStateOf(repo.getLastSyncTime()) }
-    var defaultJenis by remember { mutableStateOf(repo.getDefaultJenis()) }
+    var defaultJenis by remember { mutableStateOf<JenisInputFisik>(repo.getDefaultJenis()) }
 
     var agregatBlokMap by remember { mutableStateOf>(emptyMap()) }
     var rekapStokRows by remember { mutableStateOf<List<RekapStokRow>>(emptyList()) }
